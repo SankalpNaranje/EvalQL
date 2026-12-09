@@ -1,7 +1,7 @@
 # Secrets
 .env
 
-# Tests (kept local only)
+# Tests 
 tests/
 .pytest_cache/
 
