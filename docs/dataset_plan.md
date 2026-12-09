@@ -1,6 +1,6 @@
 # Golden dataset plan
 
-Source: `data/database.db`, built from the Excel exports in `sheets/` (AdventureWorks production and purchasing data).
+Source: `data/database.db`, built from the Excel exports in `data/raw/` (AdventureWorks production and purchasing data).
 
 ## Tables
 

@@ -16,6 +16,22 @@ Ask a data question in natural language, choose one or more models, and compare 
 
 ![Evals tab: overall pipeline metrics and latency percentiles](docs/images/evals-overall-pipeline.png)
 
+## Data
+
+The database is built from [AdventureWorks](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure), Microsoft's sample database for a fictional bicycle manufacturer. Five of its production and purchasing tables were exported to Excel (`data/raw/`) and loaded into SQLite (`data/database.db`) by `scripts/build_database.py`:
+
+| Table in SQLite | AdventureWorks source | Rows | Contents |
+|---|---|---|---|
+| `Product_Product` | `Production.Product` | 504 | Product catalog: name, number, color, size, costs, list price, product line, class, style, sell dates |
+| `PurchaseOrderDetails_PurchaseOrderDetail` | `Purchasing.PurchaseOrderDetail` | 8,845 | Purchase order lines: due date, product, quantities ordered, received, rejected and stocked, unit price, line total |
+| `TransactionHistory_TransactionHistory` | `Production.TransactionHistory` | 65,535 | Inventory transactions: product, referenced order, date, type, quantity, actual cost |
+| `workOrder_WorkOrder` | `Production.WorkOrder` | 65,535 | Manufacturing work orders: product, ordered, stocked and scrapped quantity, start, end and due dates, scrap reason |
+| `workOrderRouting_WorkOrderRouting` | `Production.WorkOrderRouting` | 59,832 | Manufacturing steps per work order: operation sequence, location, scheduled and actual dates, resource hours, planned and actual cost |
+
+Every table links to `Product_Product` through `ProductID`, and routing steps link to work orders through `WorkOrderID`. The database declares no foreign keys, so the model infers these relationships from column names. Two tables stop at 65,535 rows, the old Excel row limit, so they hold part of the original data; golden results describe the data as loaded.
+
+Join paths, data quirks and the assumptions behind the golden questions are in [docs/dataset_plan.md](docs/dataset_plan.md).
+
 ## Setup
 
 Requires Python 3.11+.
