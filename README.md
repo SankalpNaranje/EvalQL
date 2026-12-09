@@ -2,6 +2,20 @@
 
 Ask a data question in natural language, choose one or more models, and compare their SQL and answers in a polished terminal workspace. Models are served through OpenRouter, so a single API key can power the comparison. The Evals tab measures each model's SQL generation, answer generation and overall pipeline.
 
+## Screenshots
+
+**Chat**: ask a question, then read each configuration's answer, SQL, tokens, cost and a timing breakdown per step.
+
+![Chat tab: answer, token and cost analysis, and timing per stage](docs/images/chat.png)
+
+**Evals, SQL generator**: accuracy, exact match, hallucinations, latency and cost of the SQL step.
+
+![Evals tab: SQL generator metrics for a configuration](docs/images/evals-sql-generator.png)
+
+**Evals, overall pipeline**: reliability, end-to-end latency percentiles, tokens and total cost.
+
+![Evals tab: overall pipeline metrics and latency percentiles](docs/images/evals-overall-pipeline.png)
+
 ## Setup
 
 Requires Python 3.11+.
