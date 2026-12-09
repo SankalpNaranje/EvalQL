@@ -1,0 +1,7 @@
+openai
+python-dotenv
+textual>=0.79,<1.0
+pydantic>=2
+sqlglot
+numpy
+pyyaml

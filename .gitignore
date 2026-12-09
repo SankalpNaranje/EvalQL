@@ -1,0 +1,33 @@
+# Secrets
+.env
+
+# Tests (kept local only)
+tests/
+.pytest_cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+venv/
+.venv/
+
+# Generated database (rebuild with scripts/build_database.py)
+data/*.db
+
+# Runtime state and outputs
+data/settings.json
+data/evals/runs/
+data/evals/cache/
+data/evals/datasets/
+data/evals/targets.json
+logs/*
+!logs/.gitkeep
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

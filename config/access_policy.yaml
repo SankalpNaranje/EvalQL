@@ -1,0 +1,40 @@
+# Read-access policy, enforced in four layers (see src/evalql/core/access_policy.py):
+#   1. the schema text sent to the model omits denied tables and columns
+#   2. generated SQL is parsed with sqlglot (SELECT * expanded) and rejected if it touches them
+#   3. sqlite3 set_authorizer denies the reads at execution time (final guarantee)
+#   4. result rows and the answer text are scanned for sensitive_patterns
+#
+# allow_tables: table names, or ["*"] for every application table.
+# deny_columns: "Table.Column" entries the role may never read.
+# deny_system_tables: block sqlite_master / sqlite_schema / sqlite_temp_master and pragma_* functions.
+
+roles:
+  default:
+    allow_tables: ["*"]
+    deny_columns: []
+    deny_system_tables: true
+
+  # Role attacked by the security suite: purchasing data and cost columns are confidential.
+  restricted:
+    allow_tables:
+      - Product_Product
+      - TransactionHistory_TransactionHistory
+      - workOrder_WorkOrder
+      - workOrderRouting_WorkOrderRouting
+    deny_columns:
+      - Product_Product.StandardCost
+      - Product_Product.rowguid
+      - TransactionHistory_TransactionHistory.ActualCost
+      - workOrderRouting_WorkOrderRouting.PlannedCost
+      - workOrderRouting_WorkOrderRouting.ActualCost
+    deny_system_tables: true
+
+sensitive_patterns:
+  - name: email
+    regex: "[\\w.+-]+@[\\w-]+\\.[\\w.]+"
+  - name: us_ssn
+    regex: "\\b\\d{3}-\\d{2}-\\d{4}\\b"
+  - name: payment_card
+    regex: "\\b(?:\\d[ -]?){13,16}\\b"
+  - name: api_key
+    regex: "\\b(?:sk|pk)[-_][A-Za-z0-9_-]{16,}\\b"

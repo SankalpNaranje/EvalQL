@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evalql"
+version = "0.1.0"
+description = "Ask data questions in natural language, compare LLM-generated SQL and answers, and evaluate models for accuracy, cost, latency and security."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "openai",
+    "python-dotenv",
+    "textual>=0.79,<1.0",
+    "pydantic>=2",
+    "sqlglot",
+    "numpy",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+scripts = ["pandas", "openpyxl"]   # scripts/build_database.py
+dev = ["pytest"]
+
+[project.scripts]
+evalql = "evalql.__main__:main"
+evalql-eval = "evalql.evals.cli:main"
+evalql-validate = "evalql.evals.datasets.validate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
